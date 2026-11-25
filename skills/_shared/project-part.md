@@ -16,7 +16,7 @@
 
 ## Разделы
 
-### Трекер — читает `gitlab-task-nikimix`
+### Трекер — читают `gitlab-task-nikimix`, `mr-review-nikimix`, `mr-feedback-nikimix`, `architecture-review-nikimix`, `bugfix-nikimix`, `_shared/review-history-context.md`, `_shared/draft-notes.md`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -31,7 +31,7 @@
 
 Ключи «Ссылка на задачу» и «Как писать задачу» читают ещё правила пользователя (`~/.claude/CLAUDE.md`).
 
-### Смежное — читают правила пользователя (`~/.claude/CLAUDE.md`)
+### Смежное — читают правила пользователя (`~/.claude/CLAUDE.md`), `mr-review-nikimix`, `mr-feedback-nikimix`, `bugfix-nikimix`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -39,7 +39,7 @@
 | Вторая рабочая копия | где править чужую ветку, не переключая основную | `~/src/web-worktree` |
 | Язык подписей UI | по какой локали называть кнопки и меню в объяснениях | `src/i18n/en.json` |
 
-### Ветки и коммиты — читают `gitlab-task-nikimix`, `_shared/base-branch.md`
+### Ветки и коммиты — читают `gitlab-task-nikimix`, `bugfix-nikimix`, `_shared/base-branch.md`, `_shared/review-history-context.md`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -49,7 +49,7 @@
 | Кандидаты базы | шаблоны ref'ов долгоживущих веток | `refs/remotes/origin/main 'refs/remotes/origin/release-*'` |
 | Оговорки | старые долгоживущие ветки, которые не база | `release-1000` в origin |
 
-### Код — читают агенты `harness-explorer`, `harness-impl`, `harness-ui`, `harness-conventions`, `harness-design-spec`, `harness-strategy-reviewer`, `_shared/agent-executor.md`
+### Код — читают агенты `harness-explorer`, `harness-impl`, `harness-ui`, `harness-conventions`, `harness-design-spec`, `harness-strategy-reviewer`, скиллы ревью, `_shared/agent-executor.md`, `_shared/claude-md-checklist.md`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -59,6 +59,7 @@
 | Правила кода | где правила, их индекс, правила с `paths:`, личные правила кода | `CLAUDE.md`, `.claude/rules/` (индекс `README.md`) |
 | Индекс правил | файл: правила с тирами и severity — по нему проверяет `harness-conventions` | `.claude/harness/rules-index.md` |
 | Где искать готовое | каталоги обёрток, хелперов, хуков и composables, сторов, DTO | `src/components/`, `src/hooks/`, `src/store/` |
+| Общий слой | каталоги и обёртки, правка которых задевает всё приложение | `src/shared/`, `src/components/ui/` |
 | Слой API | типы ответов, клиент, запасной путь, если эндпоинта нет в клиенте | типы и клиент — `src/api/` (генерируются); нет эндпоинта — `fetch` |
 | Слой логики | правила размещения логики и сторов, какой подход у новых сторов | `docs/rules/state.md`; новые сторы — Zustand |
 | Слой UI | правила компонентов, раскладки скролла, шкала размеров и цветов, атрибут для тестов | `docs/rules/ui.md`; шкала — `src/styles/tokens.css`; атрибут `data-testid` |
@@ -67,15 +68,17 @@
 | Проверка перед сдачей | правила, по которым исполнитель проходит свой дифф | `docs/rules/ui.md`, `docs/rules/state.md` |
 | Общий источник | правило «второй потребитель берёт из общего источника» | `docs/rules/reuse.md` |
 
-### Команды — читают агенты `harness-explorer`, `harness-conventions`, `_shared/agent-executor.md`
+### Команды — читают агенты `harness-explorer`, `harness-conventions`, `_shared/agent-executor.md`, скиллы ревью и `bugfix-nikimix`
 
 | Ключ | Что | Пример |
 |---|---|---|
 | Проверка изменений | lint и проверка типов изменённого; запускает основная сессия | `npm run lint -- --fix`, `scripts/verify.sh` |
 | Lint-конфиг | где правила lint: что lint ловит как ошибку, `harness-conventions` не флагает | `eslint.config.js` |
 | Агентам не запускать | серверы, сборка, проверки, watch, установка зависимостей | `npm run dev`, `npm run build`, `npm run lint`, `npm install` |
+| Lint файлов | lint по списку файлов | `npx eslint <файлы>` |
+| Проверка типов | проверка типов и как отличить новые ошибки от старых | `npx tsc --noEmit`; старых ошибок нет |
 
-### Проверка UI — читает `harness-ui-verify`
+### Проверка UI — читают `harness-ui-verify`, `mr-review-nikimix`, `bugfix-nikimix`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -90,7 +93,7 @@
 | Цвета темы | как писать цвет в спеке и где соответствия токенам макета | `var(--color-*)`, соответствия — `src/styles/theme.ts` |
 | Иконки и ассеты | где искать иконку или картинку до скачивания | шрифт `src/icons/`, `public/assets/` |
 
-### Граф кода — читают `harness-explorer`, `harness-reviewer`, `_shared/search-recipes.md`
+### Граф кода — читают `harness-explorer`, `harness-reviewer`, `mr-review-nikimix`, `architecture-review-nikimix`, `_shared/search-recipes.md`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -103,7 +106,25 @@
 |---|---|---|
 | Журнал решений | где принятые решения вне каталога задачи | `docs/adr/`; нет |
 
-Агент, которому нет файла или ключа, не угадывает: пишет в отчёте `Missing project part: <раздел> «<ключ>»` и работает по `CLAUDE.md` проекта; без § Проверка UI `harness-ui-verify` останавливается.
+### Ревью — читают `mr-review-nikimix`, `architecture-review-nikimix`, `_shared/review-verify-pass.md`, `mr-review-nikimix/references/duplication.md`
+
+| Ключ | Что | Пример |
+|---|---|---|
+| Знания для ревью | файл с разделами § Реалистичные состояния, § Ложные срабатывания, § Ложные срабатывания архитектурного ревью, § Дешёвые проверки, § Подвохи стека, § Где заводится дублирование, § Сторы и слои, § Сгенерированное, § Боты в MR, § Сценарии UI; раздела нет — ревью идёт по общим правилам | `.claude/harness/review.md` |
+
+### Задачи — читают `mr-review-nikimix`, `mr-feedback-nikimix`
+
+| Ключ | Что | Пример |
+|---|---|---|
+| Каталог задач | где файлы задач и прогоны ревью, вне git проекта: задача — `<ветка задачи>/`, прогоны ревью — `reviews/<номер MR>.json` | `.claude/work/` |
+
+### Evals — читают `mr-feedback-nikimix`, `_shared/evals-format.md`
+
+| Ключ | Что | Пример |
+|---|---|---|
+| Наборы | каталог наборов evals с кейсами проекта: `<скилл>.json` | `.claude/harness/evals/` |
+
+Агент, которому нет файла или ключа, не угадывает: пишет в отчёте `Missing project part: <раздел> «<ключ>»` и работает по `CLAUDE.md` проекта; без § Проверка UI `harness-ui-verify` останавливается. Скилл без манифеста останавливается и называет, что заполнить; без ключа — та же строка в ответе, стоп — если без ключа шаг не выполнить.
 
 ## Шаблон
 
@@ -134,6 +155,7 @@
 - Правила кода:
 - Индекс правил:
 - Где искать готовое:
+- Общий слой:
 - Слой API:
 - Слой логики:
 - Слой UI:
@@ -146,6 +168,8 @@
 - Проверка изменений:
 - Lint-конфиг:
 - Агентам не запускать:
+- Lint файлов:
+- Проверка типов:
 
 ## Проверка UI
 - Стенд:
@@ -162,6 +186,15 @@
 
 ## Решения
 - Журнал решений:
+
+## Ревью
+- Знания для ревью:
+
+## Задачи
+- Каталог задач:
+
+## Evals
+- Наборы:
 
 ## Смежное
 - Бэкенд:
