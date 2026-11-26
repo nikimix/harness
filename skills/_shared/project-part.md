@@ -16,7 +16,7 @@
 
 ## Разделы
 
-### Трекер — читают `gitlab-task-nikimix`, `mr-review-nikimix`, `mr-feedback-nikimix`, `architecture-review-nikimix`, `bugfix-nikimix`, `_shared/review-history-context.md`, `_shared/draft-notes.md`
+### Трекер — читают `gitlab-task-nikimix`, `mr-review-nikimix`, `mr-feedback-nikimix`, `architecture-review-nikimix`, `bugfix-nikimix`, `_shared/review-history-context.md`, `_shared/draft-notes.md`, `create-prd-nikimix`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -39,7 +39,7 @@
 | Вторая рабочая копия | где править чужую ветку, не переключая основную | `~/src/web-worktree` |
 | Язык подписей UI | по какой локали называть кнопки и меню в объяснениях | `src/i18n/en.json` |
 
-### Ветки и коммиты — читают `gitlab-task-nikimix`, `bugfix-nikimix`, `_shared/base-branch.md`, `_shared/review-history-context.md`
+### Ветки и коммиты — читают `gitlab-task-nikimix`, `bugfix-nikimix`, `_shared/base-branch.md`, `_shared/review-history-context.md`, `create-prd-nikimix`, `create-plan-nikimix`, `_shared/design-fanout.md`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -49,16 +49,17 @@
 | Кандидаты базы | шаблоны ref'ов долгоживущих веток | `refs/remotes/origin/main 'refs/remotes/origin/release-*'` |
 | Оговорки | старые долгоживущие ветки, которые не база | `release-1000` в origin |
 
-### Код — читают агенты `harness-explorer`, `harness-impl`, `harness-ui`, `harness-conventions`, `harness-design-spec`, `harness-strategy-reviewer`, скиллы ревью, `_shared/agent-executor.md`, `_shared/claude-md-checklist.md`
+### Код — читают агенты `harness-explorer`, `harness-impl`, `harness-ui`, `harness-conventions`, `harness-design-spec`, `harness-strategy-reviewer`, скиллы ревью, `_shared/agent-executor.md`, `_shared/claude-md-checklist.md`, скиллы требований и проектирования (`create-prd-nikimix`, `create-plan-nikimix`, `decide-approach-nikimix`, `explore-design-nikimix`, `design-feature-nikimix`, `design-change-nikimix`), `_shared/design-antipatterns.md`, `_shared/design-modes.md`, `_shared/design-verify-gate.md`, `_shared/research-fanout.md`
 
 | Ключ | Что | Пример |
 |---|---|---|
 | Стек | языки, фреймворки и сборка, под которые пишется новый код | React 18, Vite 5, TypeScript 5 |
 | Ограничения стека | правила проекта о платформе и стеке | `docs/rules/platform/` |
-| Зависимости | что проверить у новой библиотеки и где правило | только ESM; правило — `docs/rules/deps.md` |
+| Зависимости | где манифесты зависимостей, что проверить у новой библиотеки (совместимость со стеком) и где правило | `package.json` корня; только ESM; правило — `docs/rules/deps.md` |
 | Правила кода | где правила, их индекс, правила с `paths:`, личные правила кода | `CLAUDE.md`, `.claude/rules/` (индекс `README.md`) |
 | Индекс правил | файл: правила с тирами и severity — по нему проверяет `harness-conventions` | `.claude/harness/rules-index.md` |
 | Где искать готовое | каталоги обёрток, хелперов, хуков и composables, сторов, DTO | `src/components/`, `src/hooks/`, `src/store/` |
+| Исходники | корни кода для поиска по всему проекту («уже реализовано», новизна, вынос в общий слой), без зависимостей и сборки | `src/`, `packages/*/src/` |
 | Общий слой | каталоги и обёртки, правка которых задевает всё приложение | `src/shared/`, `src/components/ui/` |
 | Слой API | типы ответов, клиент, запасной путь, если эндпоинта нет в клиенте | типы и клиент — `src/api/` (генерируются); нет эндпоинта — `fetch` |
 | Слой логики | правила размещения логики и сторов, какой подход у новых сторов | `docs/rules/state.md`; новые сторы — Zustand |
@@ -68,7 +69,7 @@
 | Проверка перед сдачей | правила, по которым исполнитель проходит свой дифф | `docs/rules/ui.md`, `docs/rules/state.md` |
 | Общий источник | правило «второй потребитель берёт из общего источника» | `docs/rules/reuse.md` |
 
-### Команды — читают агенты `harness-explorer`, `harness-conventions`, `_shared/agent-executor.md`, скиллы ревью и `bugfix-nikimix`
+### Команды — читают агенты `harness-explorer`, `harness-conventions`, `_shared/agent-executor.md`, скиллы ревью, `bugfix-nikimix` и `design-change-nikimix`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -77,6 +78,7 @@
 | Агентам не запускать | серверы, сборка, проверки, watch, установка зависимостей | `npm run dev`, `npm run build`, `npm run lint`, `npm install` |
 | Lint файлов | lint по списку файлов | `npx eslint <файлы>` |
 | Проверка типов | проверка типов и как отличить новые ошибки от старых | `npx tsc --noEmit`; старых ошибок нет |
+| Автотесты | есть ли автотесты и как их запускать; нет — чем проверяется изменение | `npm test`; нет — проверка руками в браузере |
 
 ### Проверка UI — читают `harness-ui-verify`, `mr-review-nikimix`, `bugfix-nikimix`
 
@@ -84,7 +86,7 @@
 |---|---|---|
 | Стенд | файл: хосты и порт, какой хост для каких адресов, вход, можно ли менять данные, особенности приложения | `.claude/harness/ui-check.md` |
 
-### Макеты — читают `harness-design-spec`, `harness-ui`
+### Макеты — читают `harness-design-spec`, `harness-ui`, `_shared/design-fanout.md`, `_shared/design-antipatterns.md`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -93,7 +95,7 @@
 | Цвета темы | как писать цвет в спеке и где соответствия токенам макета | `var(--color-*)`, соответствия — `src/styles/theme.ts` |
 | Иконки и ассеты | где искать иконку или картинку до скачивания | шрифт `src/icons/`, `public/assets/` |
 
-### Граф кода — читают `harness-explorer`, `harness-reviewer`, `mr-review-nikimix`, `architecture-review-nikimix`, `_shared/search-recipes.md`
+### Граф кода — читают `harness-explorer`, `harness-reviewer`, `mr-review-nikimix`, `architecture-review-nikimix`, `_shared/search-recipes.md`, `decide-approach-nikimix`, `explore-design-nikimix`, `design-feature-nikimix`, `design-change-nikimix`, `_shared/design-fanout.md`, `_shared/design-verify-gate.md`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -112,7 +114,7 @@
 |---|---|---|
 | Знания для ревью | файл с разделами § Реалистичные состояния, § Ложные срабатывания, § Ложные срабатывания архитектурного ревью, § Дешёвые проверки, § Подвохи стека, § Где заводится дублирование, § Сторы и слои, § Сгенерированное, § Боты в MR, § Сценарии UI; раздела нет — ревью идёт по общим правилам | `.claude/harness/review.md` |
 
-### Задачи — читают `mr-review-nikimix`, `mr-feedback-nikimix`
+### Задачи — читают `mr-review-nikimix`, `mr-feedback-nikimix`, `create-prd-nikimix`, `create-plan-nikimix`, `decide-approach-nikimix`, `explore-design-nikimix`, `design-feature-nikimix`, `design-change-nikimix`, `_shared/design-fanout.md`, `_shared/design-modes.md`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -123,6 +125,22 @@
 | Ключ | Что | Пример |
 |---|---|---|
 | Наборы | каталог наборов evals с кейсами проекта: `<скилл>.json` | `.claude/harness/evals/` |
+
+### Проектирование — читают `decide-approach-nikimix`, `explore-design-nikimix`, `design-feature-nikimix`, `design-change-nikimix`, `_shared/design-antipatterns.md`, `_shared/design-fanout.md`, `_shared/research-fanout.md`
+
+| Ключ | Что | Пример |
+|---|---|---|
+| Знания для дизайна | файл с разделами § Правила до дизайна, § Домены, § Состояние и сторы, § Дата-слой, § UI-кит и общие composables, § Роутинг, § Публичные контракты, § Скрытые зависимости, § Размещение и роли файлов, § Дефолты, § Шина и real-time, § Антипаттерны, § Виды символов, § Каталог развилок, § Библиотеки в проекте; раздела нет — дизайн идёт по общим правилам | `.claude/harness/design.md` |
+| Скелеты | файл: скелеты кода под стек проекта — читаются, когда дизайн печатает контракты | `.claude/harness/skeletons.md` |
+| Шпаргалки доменов | каталог шпаргалок `<домен>.md`: где код домена, ключевые файлы, подвохи | `.claude/harness/domains/` |
+
+### Продукт — читают `create-prd-nikimix` («Роли»), `design-feature-nikimix`, `design-change-nikimix`
+
+| Ключ | Что | Пример |
+|---|---|---|
+| Роли | роли пользователей продукта | владелец магазина, покупатель, гость, админ |
+| Хосты и гость | на каких хостах или зонах живёт приложение, кто где бывает, что видит гость; правило | админка `admin.example.com` (только вход), витрина `/:shop` (гость и вход) |
+| Мобильная версия | есть ли отдельная мобильная версия экранов и как она устроена; правило | нет — адаптивная вёрстка; или отдельные компоненты `Mobile*` |
 
 Агент, которому нет файла или ключа, не угадывает: пишет в отчёте `Missing project part: <раздел> «<ключ>»` и работает по `CLAUDE.md` проекта; без § Проверка UI `harness-ui-verify` останавливается. Скилл без манифеста останавливается и называет, что заполнить; без ключа — та же строка в ответе, стоп — если без ключа шаг не выполнить.
 
@@ -155,6 +173,7 @@
 - Правила кода:
 - Индекс правил:
 - Где искать готовое:
+- Исходники:
 - Общий слой:
 - Слой API:
 - Слой логики:
@@ -170,6 +189,7 @@
 - Агентам не запускать:
 - Lint файлов:
 - Проверка типов:
+- Автотесты:
 
 ## Проверка UI
 - Стенд:
@@ -195,6 +215,16 @@
 
 ## Evals
 - Наборы:
+
+## Проектирование
+- Знания для дизайна:
+- Скелеты:
+- Шпаргалки доменов:
+
+## Продукт
+- Роли:
+- Хосты и гость:
+- Мобильная версия:
 
 ## Смежное
 - Бэкенд:
