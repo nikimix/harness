@@ -1,0 +1,21 @@
+{
+  "description": "Хуки обвязки: сверка ветки сессии, вопрос о правке в другом проекте, коммит и MR только через release.py",
+  "hooks": {
+    "PreToolUse": [
+      {"matcher": "Edit|Write|Bash", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/other-checkout.py\"", "timeout": 10}]},
+      {"matcher": "Edit|Write|NotebookEdit|Bash|Read|Grep|Glob", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/branch-watch.py\"", "timeout": 5}]},
+      {"matcher": "Bash", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/release-guard.py\"", "timeout": 5}]}
+    ],
+    "PostToolUse": [
+      {"matcher": "Edit|Write|Bash", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/other-checkout.py\"", "timeout": 10}]},
+      {"matcher": "Edit|Write|NotebookEdit|Bash|Read|Grep|Glob", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/branch-watch.py\"", "timeout": 5}]}
+    ],
+    "PostToolUseFailure": [
+      {"matcher": "Edit|Write|Bash", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/other-checkout.py\"", "timeout": 10}]},
+      {"matcher": "Edit|Write|NotebookEdit|Bash|Read|Grep|Glob", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/branch-watch.py\"", "timeout": 5}]}
+    ],
+    "SessionStart": [
+      {"matcher": "", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/branch-watch.py\"", "timeout": 5}]}
+    ]
+  }
+}

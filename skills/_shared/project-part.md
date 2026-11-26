@@ -14,14 +14,21 @@
 Манифест — Markdown: разделы `##` с постоянными именами, в разделе — строки `- ключ: значение`.
 Длинное знание (таблицы, шпаргалки) — отдельным файлом, в манифесте — ссылка на него.
 
+Ключи, которые читает скрипт, помечены «(читает скрипт)»: скрипт берёт из значения только фрагменты
+в обратных кавычках, текст вне кавычек — для человека и агента. Значение — первый фрагмент; список —
+каждый элемент своим фрагментом; команда — одним фрагментом, слова через пробел, без кавычек,
+переменных и подстановок оболочки, `<файлы>` — место списка файлов; путь — от корня проекта.
+Читает их `project_part.py` в этой же папке; корень проекта он ищет от текущей папки: она сама, её
+git-корень, основная рабочая копия того же репозитория.
+
 ## Разделы
 
-### Трекер — читают `gitlab-task-nikimix`, `mr-review-nikimix`, `mr-feedback-nikimix`, `architecture-review-nikimix`, `bugfix-nikimix`, `_shared/review-history-context.md`, `_shared/draft-notes.md`, `create-prd-nikimix`
+### Трекер — читают `gitlab-task-nikimix`, `mr-review-nikimix`, `mr-feedback-nikimix`, `architecture-review-nikimix`, `bugfix-nikimix`, `_shared/review-history-context.md`, `_shared/draft-notes.md`, `create-prd-nikimix`, `next-nikimix`, `_shared/release.py`
 
 | Ключ | Что | Пример |
 |---|---|---|
 | Тип | трекер и его CLI | GitLab, CLI `glab` |
-| Хост и проект | откуда задачи | `gitlab.example.com`, `acme/web` |
+| Хост и проект | откуда задачи (читает скрипт: хост, затем проект) | `gitlab.example.com`, `acme/web` |
 | Хост для `glab` | где задан хост, чтобы `glab` работал без `-R` | `env.GITLAB_HOST` в `.claude/settings.local.json` |
 | Вход | команда входа в CLI | `glab auth login --hostname gitlab.example.com` |
 | Лейблы «задача может быть не готова» | лейблы, о которых предупредить | `Need API`, `Need design` |
@@ -39,17 +46,17 @@
 | Вторая рабочая копия | где править чужую ветку, не переключая основную | `~/src/web-worktree` |
 | Язык подписей UI | по какой локали называть кнопки и меню в объяснениях | `src/i18n/en.json` |
 
-### Ветки и коммиты — читают `gitlab-task-nikimix`, `bugfix-nikimix`, `_shared/base-branch.md`, `_shared/review-history-context.md`, `create-prd-nikimix`, `create-plan-nikimix`, `_shared/design-fanout.md`
+### Ветки и коммиты — читают `gitlab-task-nikimix`, `bugfix-nikimix`, `_shared/base-branch.md`, `_shared/review-history-context.md`, `create-prd-nikimix`, `create-plan-nikimix`, `_shared/design-fanout.md`, `run-phase-nikimix`, `next-nikimix`, `_shared/release.py`
 
 | Ключ | Что | Пример |
 |---|---|---|
 | Формат ветки и коммита | правило проекта или ссылка на него | `<id>-<kebab-slug>`; `<type>(<scope>): #<id> …` |
 | Ветка | slug и примеры | английский, 2–5 слов из сути заголовка |
 | scope коммита | из чего выбирать | пакет монорепо или домен: `app`, `checkout` |
-| Кандидаты базы | шаблоны ref'ов долгоживущих веток | `refs/remotes/origin/main 'refs/remotes/origin/release-*'` |
+| Кандидаты базы | шаблоны ref'ов долгоживущих веток (читает скрипт: каждый шаблон — своим фрагментом) | `refs/remotes/origin/main`, `refs/remotes/origin/release-*` |
 | Оговорки | старые долгоживущие ветки, которые не база | `release-1000` в origin |
 
-### Код — читают агенты `harness-explorer`, `harness-impl`, `harness-ui`, `harness-conventions`, `harness-design-spec`, `harness-strategy-reviewer`, скиллы ревью, `_shared/agent-executor.md`, `_shared/claude-md-checklist.md`, скиллы требований и проектирования (`create-prd-nikimix`, `create-plan-nikimix`, `decide-approach-nikimix`, `explore-design-nikimix`, `design-feature-nikimix`, `design-change-nikimix`), `_shared/design-antipatterns.md`, `_shared/design-modes.md`, `_shared/design-verify-gate.md`, `_shared/research-fanout.md`
+### Код — читают агенты `harness-explorer`, `harness-impl`, `harness-ui`, `harness-conventions`, `harness-design-spec`, `harness-strategy-reviewer`, скиллы ревью, `_shared/agent-executor.md`, `_shared/claude-md-checklist.md`, скиллы требований и проектирования (`create-prd-nikimix`, `create-plan-nikimix`, `decide-approach-nikimix`, `explore-design-nikimix`, `design-feature-nikimix`, `design-change-nikimix`), `_shared/design-antipatterns.md`, `_shared/design-modes.md`, `_shared/design-verify-gate.md`, `_shared/research-fanout.md`, `run-phase-nikimix`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -69,18 +76,38 @@
 | Проверка перед сдачей | правила, по которым исполнитель проходит свой дифф | `docs/rules/ui.md`, `docs/rules/state.md` |
 | Общий источник | правило «второй потребитель берёт из общего источника» | `docs/rules/reuse.md` |
 
-### Команды — читают агенты `harness-explorer`, `harness-conventions`, `_shared/agent-executor.md`, скиллы ревью, `bugfix-nikimix` и `design-change-nikimix`
+### Команды — читают агенты `harness-explorer`, `harness-conventions`, `_shared/agent-executor.md`, скиллы ревью, `bugfix-nikimix`, `design-change-nikimix`, `run-phase-nikimix`, `_shared/verify-changed.sh`, `_shared/release.py`, хук `other-checkout.py`
 
 | Ключ | Что | Пример |
 |---|---|---|
 | Проверка изменений | lint и проверка типов изменённого; запускает основная сессия | `npm run lint -- --fix`, `scripts/verify.sh` |
+| Автоисправление | автоисправление lint из корня; запускает основная сессия до проверки изменённого | `npm run lint -- --fix` |
 | Lint-конфиг | где правила lint: что lint ловит как ошибку, `harness-conventions` не флагает | `eslint.config.js` |
 | Агентам не запускать | серверы, сборка, проверки, watch, установка зависимостей | `npm run dev`, `npm run build`, `npm run lint`, `npm install` |
-| Lint файлов | lint по списку файлов | `npx eslint <файлы>` |
-| Проверка типов | проверка типов и как отличить новые ошибки от старых | `npx tsc --noEmit`; старых ошибок нет |
+| Lint файлов | lint по списку файлов (читает скрипт: команда; `<файлы>` — место списка, без него — в конец) | `npx eslint <файлы>` |
+| Файлы для lint | расширения файлов, которые идут в «Lint файлов»; ключа нет — все изменённые (читает скрипт: список) | `.ts`, `.tsx` |
+| Проверка типов | проверка типов и как отличить новые ошибки от старых (читает скрипт: первая команда — запуск из корня проекта) | `npx tsc --noEmit`; старых ошибок нет |
+| Ошибка типов | признак строки ошибки в выводе проверки типов и, вторым фрагментом, позиция в строке (регэксп `sed -E`) — её убирают перед сравнением с baseline (читает скрипт: список) | `error TS`, `\([0-9]+,[0-9]+\)` |
+| Каталоги зависимостей | каталоги установленных зависимостей от корня (шаблоны оболочки): их переносят во временную копию `HEAD`, где идёт проверка типов baseline (читает скрипт: список) | `node_modules` |
+| Пишут в рабочую папку | команды проекта, которые меняют файлы рабочей папки, кроме общих (`--fix`, `prettier --write`, установка пакетов): такую команду в другой рабочей копии хук спрашивает (читает скрипт: список) | `npm run codegen` |
 | Автотесты | есть ли автотесты и как их запускать; нет — чем проверяется изменение | `npm test`; нет — проверка руками в браузере |
 
-### Проверка UI — читают `harness-ui-verify`, `mr-review-nikimix`, `bugfix-nikimix`
+### Выпуск — читают `_shared/release.py`, `_shared/release.md`, хук `release-guard.py`, `run-phase-nikimix`, правила пользователя § Коммиты
+
+Раздела нет — выпуск по правилам пользователя о коммитах, без них — по правилам проекта; хук `release-guard.py` молчит. Обязательные для `release.py` — «Сообщение коммита», «Номер задачи в ветке»; остальных нет — нет и шага.
+
+| Ключ | Что | Пример |
+|---|---|---|
+| Сообщение коммита | регэксп Python первой строки сообщения; группа `id` — номер задачи, `project` — задача другого проекта; по нему хук видит, что выпуск настроен (читает скрипт) | `^(?:feat\|fix\|chore)\([a-z0-9-]+\): (?:(?P<project>[\w.-]+/[\w.-]+))?#(?P<id>\d+) \S` |
+| Номер задачи в ветке | регэксп имени ветки с группой `id` (читает скрипт) | `^(?P<id>\d+)-` |
+| Метка на ревью | метка, которую получают новый MR и его задача; нет — не ставится (читает скрипт) | `In Review` |
+| Метка в работе | метка, которую новый MR снимает с задачи; нет — не снимается (читает скрипт) | `Doing` |
+| Поля нового MR | поля API трекера, которые новый MR получает со значением `true` (читает скрипт: список) | `remove_source_branch` |
+| Проверка перед коммитом | исполняемый файл проекта: запускается как `<файл> <база>` из корня рабочей копии; код 0 — строка вывода идёт в пробный прогон, иначе стоп с выводом (читает скрипт: путь) | `.claude/harness/pre-release-check.sh` |
+| Метка провала автопроверки | метка, которую снимает `release.py bot --close-fail` (читает скрипт) | `CI: failed` |
+| Автопроверка | кто проверяет задачи и пишет в них кейсы, какие метки ставит, какие снимает человек | бот проверки в браузере; ставит `CI: failed`, снимается после ответа на все упавшие кейсы |
+
+### Проверка UI — читают `harness-ui-verify`, `mr-review-nikimix`, `bugfix-nikimix`, `run-phase-nikimix`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -114,7 +141,7 @@
 |---|---|---|
 | Знания для ревью | файл с разделами § Реалистичные состояния, § Ложные срабатывания, § Ложные срабатывания архитектурного ревью, § Дешёвые проверки, § Подвохи стека, § Где заводится дублирование, § Сторы и слои, § Сгенерированное, § Боты в MR, § Сценарии UI; раздела нет — ревью идёт по общим правилам | `.claude/harness/review.md` |
 
-### Задачи — читают `mr-review-nikimix`, `mr-feedback-nikimix`, `create-prd-nikimix`, `create-plan-nikimix`, `decide-approach-nikimix`, `explore-design-nikimix`, `design-feature-nikimix`, `design-change-nikimix`, `_shared/design-fanout.md`, `_shared/design-modes.md`
+### Задачи — читают `mr-review-nikimix`, `mr-feedback-nikimix`, `create-prd-nikimix`, `create-plan-nikimix`, `decide-approach-nikimix`, `explore-design-nikimix`, `design-feature-nikimix`, `design-change-nikimix`, `_shared/design-fanout.md`, `_shared/design-modes.md`, `run-phase-nikimix`, `next-nikimix`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -142,7 +169,7 @@
 | Хосты и гость | на каких хостах или зонах живёт приложение, кто где бывает, что видит гость; правило | админка `admin.example.com` (только вход), витрина `/:shop` (гость и вход) |
 | Мобильная версия | есть ли отдельная мобильная версия экранов и как она устроена; правило | нет — адаптивная вёрстка; или отдельные компоненты `Mobile*` |
 
-Агент, которому нет файла или ключа, не угадывает: пишет в отчёте `Missing project part: <раздел> «<ключ>»` и работает по `CLAUDE.md` проекта; без § Проверка UI `harness-ui-verify` останавливается. Скилл без манифеста останавливается и называет, что заполнить; без ключа — та же строка в ответе, стоп — если без ключа шаг не выполнить.
+Агент, которому нет файла или ключа, не угадывает: пишет в отчёте `Missing project part: <раздел> «<ключ>»` и работает по `CLAUDE.md` проекта; без § Проверка UI `harness-ui-verify` останавливается. Скилл без манифеста останавливается и называет, что заполнить; без ключа — та же строка в ответе, стоп — если без ключа шаг не выполнить. Скрипт без обязательного ключа — код выхода 1 и та же строка (`project_part.py`).
 
 ## Шаблон
 
@@ -185,11 +212,26 @@
 
 ## Команды
 - Проверка изменений:
+- Автоисправление:
 - Lint-конфиг:
 - Агентам не запускать:
 - Lint файлов:
+- Файлы для lint:
 - Проверка типов:
+- Ошибка типов:
+- Каталоги зависимостей:
+- Пишут в рабочую папку:
 - Автотесты:
+
+## Выпуск
+- Сообщение коммита:
+- Номер задачи в ветке:
+- Метка на ревью:
+- Метка в работе:
+- Поля нового MR:
+- Проверка перед коммитом:
+- Метка провала автопроверки:
+- Автопроверка:
 
 ## Проверка UI
 - Стенд:
