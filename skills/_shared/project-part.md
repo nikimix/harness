@@ -23,7 +23,7 @@ git-корень, основная рабочая копия того же ре�
 
 ## Разделы
 
-### Трекер — читают `gitlab-task-nikimix`, `mr-review-nikimix`, `mr-feedback-nikimix`, `architecture-review-nikimix`, `bugfix-nikimix`, `_shared/review-history-context.md`, `_shared/draft-notes.md`, `create-prd-nikimix`, `next-nikimix`, `_shared/release.py`
+### Трекер — читают `gitlab-task-nikimix`, `mr-review-nikimix`, `mr-feedback-nikimix`, `architecture-review-nikimix`, `bugfix-nikimix`, `_shared/review-history-context.md`, `_shared/draft-notes.md`, `create-prd-nikimix`, `next-nikimix`, `report-nikimix`, `_shared/release.py`, `_shared/gitlab-metrics.py`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -35,6 +35,7 @@ git-корень, основная рабочая копия того же ре�
 | Домены задачи | файл: префиксы заголовков → домен, пути → домен, смежные домены | `.claude/harness/task-domains.md` |
 | Ссылка на задачу | форма адреса задачи в выводе CLI | `/-/work_items/<id>` |
 | Как писать задачу | язык и форма заголовка и описания, ссылка на задачу другого проекта | заголовок на английском с префиксами разделов `[Checkout] …`, описание на русском; другой проект — `acme/api#N` |
+| Боты | логины трекера, чьи комментарии не замечания ревьюера; логины с `bot` — боты и без ключа (читает скрипт: список) | `ci-runner`, `ai-assistant` |
 
 Ключи «Ссылка на задачу» и «Как писать задачу» читают ещё правила пользователя (`~/.claude/CLAUDE.md`).
 
@@ -56,7 +57,7 @@ git-корень, основная рабочая копия того же ре�
 | Кандидаты базы | шаблоны ref'ов долгоживущих веток (читает скрипт: каждый шаблон — своим фрагментом) | `refs/remotes/origin/main`, `refs/remotes/origin/release-*` |
 | Оговорки | старые долгоживущие ветки, которые не база | `release-1000` в origin |
 
-### Код — читают агенты `harness-explorer`, `harness-impl`, `harness-ui`, `harness-conventions`, `harness-design-spec`, `harness-strategy-reviewer`, скиллы ревью, `_shared/agent-executor.md`, `_shared/claude-md-checklist.md`, скиллы требований и проектирования (`create-prd-nikimix`, `create-plan-nikimix`, `decide-approach-nikimix`, `explore-design-nikimix`, `design-feature-nikimix`, `design-change-nikimix`), `_shared/design-antipatterns.md`, `_shared/design-modes.md`, `_shared/design-verify-gate.md`, `_shared/research-fanout.md`, `run-phase-nikimix`
+### Код — читают агенты `harness-explorer`, `harness-impl`, `harness-ui`, `harness-conventions`, `harness-design-spec`, `harness-strategy-reviewer`, скиллы ревью, `_shared/agent-executor.md`, `_shared/claude-md-checklist.md`, скиллы требований и проектирования (`create-prd-nikimix`, `create-plan-nikimix`, `decide-approach-nikimix`, `explore-design-nikimix`, `design-feature-nikimix`, `design-change-nikimix`), `_shared/design-antipatterns.md`, `_shared/design-modes.md`, `_shared/design-verify-gate.md`, `_shared/research-fanout.md`, `run-phase-nikimix`, `_shared/worklog-metrics.py`
 
 | Ключ | Что | Пример |
 |---|---|---|
@@ -66,7 +67,7 @@ git-корень, основная рабочая копия того же ре�
 | Правила кода | где правила, их индекс, правила с `paths:`, личные правила кода | `CLAUDE.md`, `.claude/rules/` (индекс `README.md`) |
 | Индекс правил | файл: правила с тирами и severity — по нему проверяет `harness-conventions` | `.claude/harness/rules-index.md` |
 | Где искать готовое | каталоги обёрток, хелперов, хуков и composables, сторов, DTO | `src/components/`, `src/hooks/`, `src/store/` |
-| Исходники | корни кода для поиска по всему проекту («уже реализовано», новизна, вынос в общий слой), без зависимостей и сборки | `src/`, `packages/*/src/` |
+| Исходники | корни кода для поиска по всему проекту («уже реализовано», новизна, вынос в общий слой), без зависимостей и сборки; правки в них `worklog-metrics.py` считает правками кода (читает скрипт: список путей от корня) | `src/`, `packages/*/src/` |
 | Общий слой | каталоги и обёртки, правка которых задевает всё приложение | `src/shared/`, `src/components/ui/` |
 | Слой API | типы ответов, клиент, запасной путь, если эндпоинта нет в клиенте | типы и клиент — `src/api/` (генерируются); нет эндпоинта — `fetch` |
 | Слой логики | правила размещения логики и сторов, какой подход у новых сторов | `docs/rules/state.md`; новые сторы — Zustand |
@@ -76,11 +77,12 @@ git-корень, основная рабочая копия того же ре�
 | Проверка перед сдачей | правила, по которым исполнитель проходит свой дифф | `docs/rules/ui.md`, `docs/rules/state.md` |
 | Общий источник | правило «второй потребитель берёт из общего источника» | `docs/rules/reuse.md` |
 
-### Команды — читают агенты `harness-explorer`, `harness-conventions`, `_shared/agent-executor.md`, скиллы ревью, `bugfix-nikimix`, `design-change-nikimix`, `run-phase-nikimix`, `_shared/verify-changed.sh`, `_shared/release.py`, хук `other-checkout.py`
+### Команды — читают агенты `harness-explorer`, `harness-conventions`, `_shared/agent-executor.md`, скиллы ревью, `bugfix-nikimix`, `design-change-nikimix`, `run-phase-nikimix`, `_shared/verify-changed.sh`, `_shared/release.py`, хук `other-checkout.py`, `_shared/worklog.py`, `_shared/worklog-metrics.py`
 
 | Ключ | Что | Пример |
 |---|---|---|
 | Проверка изменений | lint и проверка типов изменённого; запускает основная сессия | `npm run lint -- --fix`, `scripts/verify.sh` |
+| Признаки проверки | регэкспы Python команд Bash, которые запускают проверку (lint, типы, сборка, тесты): по ним отчёты отделяют проверку от правок; `verify-changed.sh` обвязки — проверка и без ключа (читает скрипт: список) | `\bnpm run (lint\|test)`, `\btsc\b` |
 | Автоисправление | автоисправление lint из корня; запускает основная сессия до проверки изменённого | `npm run lint -- --fix` |
 | Lint-конфиг | где правила lint: что lint ловит как ошибку, `harness-conventions` не флагает | `eslint.config.js` |
 | Агентам не запускать | серверы, сборка, проверки, watch, установка зависимостей | `npm run dev`, `npm run build`, `npm run lint`, `npm install` |
@@ -92,19 +94,20 @@ git-корень, основная рабочая копия того же ре�
 | Пишут в рабочую папку | команды проекта, которые меняют файлы рабочей папки, кроме общих (`--fix`, `prettier --write`, установка пакетов): такую команду в другой рабочей копии хук спрашивает (читает скрипт: список) | `npm run codegen` |
 | Автотесты | есть ли автотесты и как их запускать; нет — чем проверяется изменение | `npm test`; нет — проверка руками в браузере |
 
-### Выпуск — читают `_shared/release.py`, `_shared/release.md`, хук `release-guard.py`, `run-phase-nikimix`, правила пользователя § Коммиты
+### Выпуск — читают `_shared/release.py`, `_shared/release.md`, хук `release-guard.py`, `run-phase-nikimix`, правила пользователя § Коммиты, `_shared/worklog.py`, `_shared/worklog-metrics.py`, `_shared/gitlab-metrics.py`
 
-Раздела нет — выпуск по правилам пользователя о коммитах, без них — по правилам проекта; хук `release-guard.py` молчит. Обязательные для `release.py` — «Сообщение коммита», «Номер задачи в ветке»; остальных нет — нет и шага.
+Раздела нет — выпуск по правилам пользователя о коммитах, без них — по правилам проекта; хук `release-guard.py` молчит. Обязательные для `release.py` — «Сообщение коммита», «Номер задачи в ветке»; остальных нет — нет и шага. Скриптам отчётов ключи § Выпуск не обязательны: нет ключа — задачи названы ветками, колонки метрик пусты.
 
 | Ключ | Что | Пример |
 |---|---|---|
 | Сообщение коммита | регэксп Python первой строки сообщения; группа `id` — номер задачи, `project` — задача другого проекта; по нему хук видит, что выпуск настроен (читает скрипт) | `^(?:feat\|fix\|chore)\([a-z0-9-]+\): (?:(?P<project>[\w.-]+/[\w.-]+))?#(?P<id>\d+) \S` |
 | Номер задачи в ветке | регэксп имени ветки с группой `id` (читает скрипт) | `^(?P<id>\d+)-` |
 | Метка на ревью | метка, которую получают новый MR и его задача; нет — не ставится (читает скрипт) | `In Review` |
-| Метка в работе | метка, которую новый MR снимает с задачи; нет — не снимается (читает скрипт) | `Doing` |
+| Метка в работе | метка, которую новый MR снимает с задачи; её первая установка — начало работы над задачей для `gitlab-metrics.py`; нет — не снимается и не считается (читает скрипт) | `Doing` |
 | Поля нового MR | поля API трекера, которые новый MR получает со значением `true` (читает скрипт: список) | `remove_source_branch` |
 | Проверка перед коммитом | исполняемый файл проекта: запускается как `<файл> <база>` из корня рабочей копии; код 0 — строка вывода идёт в пробный прогон, иначе стоп с выводом (читает скрипт: путь) | `.claude/harness/pre-release-check.sh` |
-| Метка провала автопроверки | метка, которую снимает `release.py bot --close-fail` (читает скрипт) | `CI: failed` |
+| Метка провала автопроверки | метка, которую снимает `release.py bot --close-fail`; по ней `gitlab-metrics.py` считает провалы (читает скрипт) | `CI: failed` |
+| Приставка меток автопроверки | начало имени меток, которые ставит автопроверка: по ним видно, что задачу проверяли (читает скрипт) | `CI:` |
 | Автопроверка | кто проверяет задачи и пишет в них кейсы, какие метки ставит, какие снимает человек | бот проверки в браузере; ставит `CI: failed`, снимается после ответа на все упавшие кейсы |
 
 ### Проверка UI — читают `harness-ui-verify`, `mr-review-nikimix`, `bugfix-nikimix`, `run-phase-nikimix`
@@ -141,11 +144,17 @@ git-корень, основная рабочая копия того же ре�
 |---|---|---|
 | Знания для ревью | файл с разделами § Реалистичные состояния, § Ложные срабатывания, § Ложные срабатывания архитектурного ревью, § Дешёвые проверки, § Подвохи стека, § Где заводится дублирование, § Сторы и слои, § Сгенерированное, § Боты в MR, § Сценарии UI; раздела нет — ревью идёт по общим правилам | `.claude/harness/review.md` |
 
-### Задачи — читают `mr-review-nikimix`, `mr-feedback-nikimix`, `create-prd-nikimix`, `create-plan-nikimix`, `decide-approach-nikimix`, `explore-design-nikimix`, `design-feature-nikimix`, `design-change-nikimix`, `_shared/design-fanout.md`, `_shared/design-modes.md`, `run-phase-nikimix`, `next-nikimix`
+### Задачи — читают `mr-review-nikimix`, `mr-feedback-nikimix`, `create-prd-nikimix`, `create-plan-nikimix`, `decide-approach-nikimix`, `explore-design-nikimix`, `design-feature-nikimix`, `design-change-nikimix`, `_shared/design-fanout.md`, `_shared/design-modes.md`, `run-phase-nikimix`, `next-nikimix`, `report-nikimix`
 
 | Ключ | Что | Пример |
 |---|---|---|
 | Каталог задач | где файлы задач и прогоны ревью, вне git проекта: задача — `<ветка задачи>/`, прогоны ревью — `reviews/<номер MR>.json` | `.claude/work/` |
+
+### Отчёты — читают `_shared/worklog.py`, `_shared/worklog-metrics.py`
+
+| Ключ | Что | Пример |
+|---|---|---|
+| Прежние имена агентов | имена агентов обвязки, под которыми они жили в проекте до переноса, — отчёты считают их одним этапом с `harness-…`; фрагмент с `-` на конце — приставка (`old-impl` → `harness-impl`), без — имя целиком (`impl` → `harness-impl`); нет — считаются только `harness-…` (читает скрипт: список) | `acme-`, `strategy-reviewer` |
 
 ### Evals — читают `mr-feedback-nikimix`, `_shared/evals-format.md`
 
@@ -185,6 +194,7 @@ git-корень, основная рабочая копия того же ре�
 - Домены задачи:
 - Ссылка на задачу:
 - Как писать задачу:
+- Боты:
 
 ## Ветки и коммиты
 - Формат ветки и коммита:
@@ -212,6 +222,7 @@ git-корень, основная рабочая копия того же ре�
 
 ## Команды
 - Проверка изменений:
+- Признаки проверки:
 - Автоисправление:
 - Lint-конфиг:
 - Агентам не запускать:
@@ -231,6 +242,7 @@ git-корень, основная рабочая копия того же ре�
 - Поля нового MR:
 - Проверка перед коммитом:
 - Метка провала автопроверки:
+- Приставка меток автопроверки:
 - Автопроверка:
 
 ## Проверка UI
@@ -254,6 +266,9 @@ git-корень, основная рабочая копия того же ре�
 
 ## Задачи
 - Каталог задач:
+
+## Отчёты
+- Прежние имена агентов:
 
 ## Evals
 - Наборы:
